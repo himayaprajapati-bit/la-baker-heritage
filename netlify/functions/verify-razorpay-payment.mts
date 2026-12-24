@@ -60,7 +60,10 @@ export default async (req: Request) => {
     return Response.json({ verified: false, error: "Invalid payment signature" }, { status: 400 });
   }
 
-  const supabaseUrl = Netlify.env.get("SUPABASE_URL") || Netlify.env.get("VITE_SUPABASE_URL");
+  const supabaseUrl =
+    Netlify.env.get("SUPABASE_URL") ||
+    Netlify.env.get("VITE_SUPABASE_URL") ||
+    "https://fcqmemwvjeyghbupckip.supabase.co";
   const serviceKey = Netlify.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
   if (supabaseUrl && serviceKey && body.orderId) {

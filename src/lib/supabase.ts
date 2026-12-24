@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const envUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const DEFAULT_SUPABASE_URL = "https://fcqmemwvjeyghbupckip.supabase.co";
+const envUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || DEFAULT_SUPABASE_URL;
 const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 export const isSupabaseClientConfigured = Boolean(
