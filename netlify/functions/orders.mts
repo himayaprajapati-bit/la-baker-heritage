@@ -79,16 +79,23 @@ export default async (req: Request) => {
       if (!isAuthorizedOwner(req)) {
         return Response.json({ error: "Invalid owner access PIN" }, { status: 401 });
       }
-      const { data, error } = await supabase
-        .from("orders")
-        .select("*, order_items(*)")
-        .order("created_at", { ascending: false })
-        .limit(200);
+      const [{ data, error }, { data: profilesData }] = await Promise.all([
+        supabase
+          .from("orders")
+          .select("*, order_items(*)")
+          .order("created_at", { ascending: false })
+          .limit(200),
+        supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(200),
+      ]);
 
       if (error) {
         return Response.json({ error: error.message }, { status: 500 });
       }
-      return Response.json({ orders: data ?? [], supabaseConnected: true });
+      return Response.json({
+        orders: data ?? [],
+        profiles: profilesData ?? [],
+        supabaseConnected: true,
+      });
     }
 
     if (userId) {
@@ -142,8 +149,8 @@ export default async (req: Request) => {
       return sum + qty * unit;
     }, 0);
 
-    // Mandatory ₹45 extra delivery charge for Cash on Delivery
-    const deliveryChargeInr = body.paymentMethod === "cod" ? COD_EXTRA_CHARGE_INR : 0;
+    // ₹45.00 delivery charge on Home Delivery pre-orders (Takeaway = ₹0.00)
+    const deliveryChargeInr = body.fulfillmentType === "home_delivery" ? COD_EXTRA_CHARGE_INR : 0;
     const totalInr = subtotalInr + deliveryChargeInr;
     const orderCode = generateOrderCode(body.scheduledDate);
 

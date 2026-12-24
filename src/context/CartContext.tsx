@@ -128,9 +128,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [items]
   );
 
-  // Mandatory ₹45 extra delivery charge when Cash on Delivery is selected
+  // ₹45.00 pre-order delivery charge on Home Delivery orders (Takeaway = ₹0.00)
   const deliveryChargeInr =
-    paymentMethod === "cod" ? BUSINESS_CONFIG.codExtraDeliveryChargeInr : 0;
+    fulfillmentType === "home_delivery"
+      ? BUSINESS_CONFIG.codExtraDeliveryChargeInr
+      : 0;
 
   const totalInr = subtotalInr + deliveryChargeInr;
 

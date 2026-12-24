@@ -242,7 +242,7 @@ export const KittyPartyPlanner: React.FC = () => {
                 <h3 className="mb-2.5 font-serif text-xl font-bold text-[#1C3F2D]">
                   {course}
                 </h3>
-                <div className="grid gap-2.5 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {courseItems.map((dish) => {
                     const checked = selectedDishIds.includes(dish.id);
                     return (
@@ -250,25 +250,40 @@ export const KittyPartyPlanner: React.FC = () => {
                         key={dish.id}
                         type="button"
                         onClick={() => toggleDish(dish.id)}
-                        className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition cursor-pointer ${
+                        className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border p-3 text-left transition cursor-pointer ${
                           checked
                             ? "border-[#1C3F2D] bg-[#1C3F2D]/5 ring-1 ring-[#1C3F2D]"
                             : "border-[#1C3F2D]/12 bg-white hover:border-[#C69C4D]"
                         }`}
                       >
-                        <div>
+                        {/* Dish / Starter & Samosa Thumbnail + Hover Ingredients */}
+                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#132B1F]">
+                          <img
+                            src={dish.image}
+                            alt={dish.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
+
+                        <div className="min-w-0 flex-1">
                           <div className="mb-1">
                             <DietaryBadge type={dish.dietaryType} />
                           </div>
-                          <div className="text-sm font-semibold text-[#17281F]">
+                          <div className="text-sm font-semibold text-[#17281F] leading-snug">
                             {dish.name}
                           </div>
-                          <div className="mt-0.5 text-xs font-medium text-[#1C3F2D]">
+                          <div className="mt-0.5 text-xs font-bold text-[#1C3F2D]">
                             +₹{dish.perPlateInr} / guest
                           </div>
+                          <p className="mt-1 text-[11px] text-[#17281F]/65 line-clamp-1 group-hover:line-clamp-none group-hover:text-[#1C3F2D] transition-all">
+                            <span className="font-semibold text-[#C85A2B]">Ingredients: </span>
+                            {dish.ingredients}
+                          </p>
                         </div>
+
                         <div
-                          className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                             checked
                               ? "border-[#1C3F2D] bg-[#1C3F2D] text-white"
                               : "border-[#1C3F2D]/30 bg-white"

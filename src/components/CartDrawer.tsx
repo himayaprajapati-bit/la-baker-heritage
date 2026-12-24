@@ -150,10 +150,10 @@ export const CartDrawer: React.FC = () => {
                 <span>Items Subtotal</span>
                 <span>₹{subtotalInr.toLocaleString("en-IN")}</span>
               </div>
-              {paymentMethod === "cod" && (
+              {deliveryChargeInr > 0 && (
                 <div className="flex justify-between text-[#C85A2B] font-medium">
-                  <span>COD Extra Delivery Charge</span>
-                  <span>+₹{BUSINESS_CONFIG.codExtraDeliveryChargeInr}</span>
+                  <span>Pre-Order Home Delivery Charge</span>
+                  <span>+₹{deliveryChargeInr.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between pt-1 text-base font-bold text-[#1C3F2D]">

@@ -12,11 +12,13 @@ import {
   ShieldCheck,
   Clock,
 } from "lucide-react";
-import { MENU_ITEMS } from "../data/menuData";
+import { useMenu } from "../context/MenuContext";
 import { MenuCard } from "../components/MenuCard";
 import { KittyPartyPlanner } from "../components/KittyPartyPlanner";
 import { HeroCarousel } from "../components/HeroCarousel";
+import { ScrollingMarquee } from "../components/ScrollingMarquee";
 import { CuisineShowcase } from "../components/CuisineShowcase";
+import { TestimonialsSection } from "../components/TestimonialsSection";
 import { BUSINESS_CONFIG } from "../config/business";
 import type { DietaryType, MenuCategory } from "../types";
 
@@ -24,6 +26,7 @@ type CategoryFilter = "all" | MenuCategory;
 type DietFilter = "all" | DietaryType;
 
 export const HomePage: React.FC = () => {
+  const { menuItems } = useMenu();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [dietFilter, setDietFilter] = useState<DietFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,7 +43,7 @@ export const HomePage: React.FC = () => {
   ];
 
   const filteredItems = useMemo(() => {
-    return MENU_ITEMS.filter((item) => {
+    return menuItems.filter((item) => {
       const catMatch = activeCategory === "all" || item.category === activeCategory;
       const dietMatch = dietFilter === "all" || item.dietaryType === dietFilter;
       const q = searchQuery.trim().toLowerCase();
@@ -51,15 +54,15 @@ export const HomePage: React.FC = () => {
         item.audienceTags.some((t) => t.toLowerCase().includes(q));
       return catMatch && dietMatch && textMatch;
     });
-  }, [activeCategory, dietFilter, searchQuery]);
+  }, [menuItems, activeCategory, dietFilter, searchQuery]);
 
   const mealPlans = useMemo(
-    () => MENU_ITEMS.filter((i) => i.category === "meal_plans"),
-    []
+    () => menuItems.filter((i) => i.category === "meal_plans"),
+    [menuItems]
   );
   const salads = useMemo(
-    () => MENU_ITEMS.filter((i) => i.category === "microgreen_salads"),
-    []
+    () => menuItems.filter((i) => i.category === "microgreen_salads"),
+    [menuItems]
   );
 
   const jumpToCategory = (cat: CategoryFilter) => {
@@ -75,12 +78,17 @@ export const HomePage: React.FC = () => {
       <HeroCarousel onSelectCategory={setActiveCategory} />
 
       {/* ======================================================= */}
+      {/* SCROLLING MARQUEE BANNER BELOW HERO */}
+      {/* ======================================================= */}
+      <ScrollingMarquee />
+
+      {/* ======================================================= */}
       {/* VISUAL CUISINE SHOWCASE GALLERY */}
       {/* ======================================================= */}
       <CuisineShowcase onSelectCategory={(cat) => setActiveCategory(cat)} />
 
       {/* ======================================================= */}
-      {/* WHO WE SERVE STRIP */}
+      {/* WHO WE SERVE STRIP (Multi-Color Heritage Accents) */}
       {/* ======================================================= */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -90,24 +98,32 @@ export const HomePage: React.FC = () => {
               title: "College Students",
               desc: "₹70 Budget Veg Thalis, 6-Day & 26-Day pocket meal plans.",
               cat: "thalis" as CategoryFilter,
+              accent: "border-t-4 border-t-[#1C3F2D]",
+              iconBg: "bg-emerald-50 text-[#1C3F2D]",
             },
             {
               icon: Baby,
               title: "School Children",
               desc: "₹90 mild-spiced balanced lunch boxes dispatched by 7:30 AM.",
               cat: "meal_plans" as CategoryFilter,
+              accent: "border-t-4 border-t-[#C69C4D]",
+              iconBg: "bg-amber-50 text-amber-800",
             },
             {
               icon: Briefcase,
               title: "Office Workers",
               desc: "₹120–₹200 Veg & Non-Veg tiffins for Boisar & Tarapur MIDC.",
               cat: "thalis" as CategoryFilter,
+              accent: "border-t-4 border-t-[#C85A2B]",
+              iconBg: "bg-orange-50 text-[#C85A2B]",
             },
             {
               icon: HeartPulse,
               title: "Hospitals, Gyms & Dieticians",
               desc: "6 nutrient-dense microgreen sprout salads with clean marinades.",
               cat: "microgreen_salads" as CategoryFilter,
+              accent: "border-t-4 border-t-emerald-700",
+              iconBg: "bg-emerald-100/70 text-emerald-900",
             },
             {
               icon: PartyPopper,
@@ -115,6 +131,8 @@ export const HomePage: React.FC = () => {
               desc: "Self-create Veg or Non-Veg party menus with cold drink sizes.",
               cat: "all" as CategoryFilter,
               scrollTo: "kitty-party",
+              accent: "border-t-4 border-t-[#8A5A1E]",
+              iconBg: "bg-amber-100/70 text-[#8A5A1E]",
             },
           ].map((card) => (
             <button
@@ -125,9 +143,11 @@ export const HomePage: React.FC = () => {
                   ? document.getElementById(card.scrollTo)?.scrollIntoView({ behavior: "smooth" })
                   : jumpToCategory(card.cat)
               }
-              className="group rounded-2xl border border-[#1C3F2D]/12 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#C69C4D] hover:shadow-md cursor-pointer"
+              className={`group rounded-2xl border border-[#1C3F2D]/12 bg-white p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[#C69C4D] hover:shadow-md cursor-pointer ${card.accent}`}
             >
-              <div className="inline-flex rounded-xl bg-[#FAF6EE] p-2.5 text-[#1C3F2D] border border-[#1C3F2D]/10 group-hover:bg-[#1C3F2D] group-hover:text-[#C69C4D] transition">
+              <div
+                className={`inline-flex rounded-xl p-2.5 border border-[#1C3F2D]/10 group-hover:bg-[#1C3F2D] group-hover:text-[#C69C4D] transition ${card.iconBg}`}
+              >
                 <card.icon className="h-5 w-5" />
               </div>
               <h3 className="mt-3 font-serif text-lg font-bold text-[#17281F]">
@@ -148,7 +168,7 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#C85A2B]">
-              Pre-Order Online for Tomorrow
+              Pre-Order Online for Tomorrow • Hover Dish Image for Ingredients
             </span>
             <h2 className="mt-1 font-serif text-3xl font-bold text-[#17281F] sm:text-4xl">
               Categorized Menu &amp; Daily Tiffins
@@ -238,7 +258,7 @@ export const HomePage: React.FC = () => {
       {/* WEEKLY & MONTHLY MEAL PLANS SPOTLIGHT */}
       {/* ======================================================= */}
       <section id="meal-plans" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="rounded-3xl border border-[#1C3F2D]/12 bg-[#F1E9D8]/60 p-6 sm:p-10">
+        <div className="rounded-3xl border border-[#C69C4D]/35 bg-gradient-to-br from-[#F3E9D7] via-[#FAF6EE] to-[#E6EFE9] p-6 sm:p-10 shadow-sm">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#1C3F2D]">
@@ -296,36 +316,41 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ======================================================= */}
+      {/* CUSTOMER TESTIMONIALS WITH STAR RATINGS & IMAGES */}
+      {/* ======================================================= */}
+      <TestimonialsSection />
+
+      {/* ======================================================= */}
       {/* BOISAR LOCATION, DELIVERY VS TAKEAWAY & TRUST */}
       {/* ======================================================= */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-6 rounded-3xl border border-[#1C3F2D]/15 bg-white p-6 shadow-sm md:grid-cols-3 md:p-10">
           <div className="space-y-3">
-            <div className="inline-flex rounded-xl bg-[#FAF6EE] p-3 text-[#1C3F2D] border border-[#1C3F2D]/10">
+            <div className="inline-flex rounded-xl bg-orange-50 p-3 text-[#C85A2B] border border-orange-200">
               <Truck className="h-6 w-6" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-[#17281F]">
               Home Delivery in Boisar
             </h3>
             <p className="text-sm text-[#17281F]/75">
-              Covering Boisar West, Tarapur Road, Navapur Road, Ostwal Empire, Boisar East, Hospitals, Colleges &amp; Tarapur MIDC. Pay via Razorpay (₹0 extra) or Cash on Delivery (+₹45 delivery charge).
+              Covering Boisar West, Tarapur Road, Navapur Road, Ostwal Empire, Boisar East, Hospitals, Colleges &amp; Tarapur MIDC. Pre-order delivery charge: <strong>₹45.00</strong> (Razorpay or COD).
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="inline-flex rounded-xl bg-[#FAF6EE] p-3 text-[#1C3F2D] border border-[#1C3F2D]/10">
+            <div className="inline-flex rounded-xl bg-emerald-50 p-3 text-[#1C3F2D] border border-emerald-200">
               <Store className="h-6 w-6" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-[#17281F]">
               Boisar Takeaway Counter
             </h3>
             <p className="text-sm text-[#17281F]/75">
-              Pick up directly from <strong>{BUSINESS_CONFIG.fullAddress}</strong> ({BUSINESS_CONFIG.takeawayTiming}) with zero delivery charges.
+              Pick up directly from <strong>{BUSINESS_CONFIG.fullAddress}</strong> ({BUSINESS_CONFIG.takeawayTiming}) with ₹0.00 delivery charges.
             </p>
           </div>
 
           <div className="space-y-3">
-            <div className="inline-flex rounded-xl bg-[#FAF6EE] p-3 text-[#1C3F2D] border border-[#1C3F2D]/10">
+            <div className="inline-flex rounded-xl bg-amber-50 p-3 text-[#8A5A1E] border border-amber-200">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-[#17281F]">

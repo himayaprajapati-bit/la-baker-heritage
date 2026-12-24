@@ -199,8 +199,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onSelectCategory }) 
               <div className="font-semibold text-[#FAF6EE]">
                 Pre-Ordering Now Open for Tomorrow ({tomorrowFormatted})
               </div>
-              <div className="text-xs text-[#FAF6EE]/75">
-                Razorpay Online (₹0 fee) or Cash on Delivery (+₹45 delivery charge) • Direct to Owner
+              <div className="text-xs text-[#FAF6EE]/80">
+                Pre-Order Home Delivery: ₹45.00 • Takeaway: ₹0.00 • Razorpay &amp; Cash on Delivery
               </div>
             </div>
           </div>
@@ -245,19 +245,21 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onSelectCategory }) 
         <div className="lg:col-span-4">
           <div className="rounded-3xl border border-[#C69C4D]/45 bg-[#0F241A]/75 p-6 backdrop-blur-md shadow-2xl">
             <div className="flex items-center gap-4">
-              <img
-                src="/logo.png"
-                alt="La Baker Heritage Seal"
-                className="h-20 w-20 shrink-0 rounded-full shadow-xl ring-2 ring-[#C69C4D]/70"
-              />
+              <div className="shrink-0 rounded-full bg-white p-1 shadow-2xl ring-3 ring-[#C69C4D]">
+                <img
+                  src="/logo.png"
+                  alt="La Baker Heritage Seal"
+                  className="h-22 w-22 rounded-full object-cover"
+                />
+              </div>
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#C69C4D]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#C69C4D]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#C69C4D]/25 px-2.5 py-0.5 text-[11px] font-bold text-[#C69C4D] border border-[#C69C4D]/40">
                   <Sparkles className="h-3 w-3" /> {currentSlide.badgeText}
                 </span>
                 <h2 className="mt-1.5 font-serif text-2xl font-bold text-[#FAF6EE]">
                   La Baker Heritage
                 </h2>
-                <p className="text-xs text-[#FAF6EE]/75">
+                <p className="text-xs text-[#FAF6EE]/80">
                   Boisar, District Palghar • 401501
                 </p>
               </div>

@@ -57,14 +57,14 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5 text-sm text-[#FAF6EE]/80">
               <li className="flex items-center gap-2">
                 <Truck className="h-4 w-4 text-[#C69C4D]" />
-                Home Delivery across Boisar &amp; Tarapur MIDC
+                Home Delivery across Boisar (₹45.00 pre-order fee)
               </li>
               <li className="flex items-center gap-2">
                 <Store className="h-4 w-4 text-[#C69C4D]" />
-                Self Takeaway from Boisar Kitchen (₹0 fee)
+                Self Takeaway from Boisar Kitchen (₹0.00 fee)
               </li>
               <li>• Online Payment via Razorpay (UPI / Card / NetBanking)</li>
-              <li>• Cash on Delivery (+₹45 delivery charge)</li>
+              <li>• Cash on Delivery available</li>
             </ul>
           </div>
 

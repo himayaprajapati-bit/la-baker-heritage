@@ -30,10 +30,15 @@ export interface MenuItem {
   subCategory?: string;
   dietaryType: DietaryType;
   priceInr: number;
+  discountPercent?: number;
+  offerLabel?: string;
+  unitLabel?: string;
+  weightKg?: string;
   image: string;
   audienceTags: string[];
   description: string;
   includes: string[];
+  ingredientsDetail?: string;
   marinationOrNote?: string;
   calories?: string;
   protein?: string;

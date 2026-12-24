@@ -138,10 +138,10 @@ export const OrdersPage: React.FC = () => {
                     </div>
                     <div className="text-xs font-medium text-[#17281F]/65">
                       {order.payment_method === "razorpay"
-                        ? "Razorpay Online • Paid"
+                        ? `Razorpay Online • Paid${order.delivery_charge_inr > 0 ? ` (incl. ₹${order.delivery_charge_inr.toFixed(2)} delivery)` : ""}`
                         : order.payment_method === "cod"
-                          ? `COD (incl. ₹${order.delivery_charge_inr} fee)`
-                          : "Pay at Takeaway Counter"}
+                          ? `COD (incl. ₹${order.delivery_charge_inr.toFixed(2)} delivery)`
+                          : "Pay at Takeaway Counter (₹0.00 delivery)"}
                     </div>
                   </div>
                 </div>

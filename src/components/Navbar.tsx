@@ -46,17 +46,19 @@ export const Navbar: React.FC = () => {
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-3 shrink-0">
-          <img
-            src="/logo.png"
-            alt="La Baker Heritage Logo"
-            className="h-12 w-12 rounded-full object-cover shadow-sm ring-2 ring-[#C69C4D]/50"
-          />
+        <Link to="/" className="flex items-center gap-3.5 shrink-0">
+          <div className="rounded-full bg-white p-0.5 shadow-md ring-2 ring-[#1C3F2D]">
+            <img
+              src="/logo.png"
+              alt="La Baker Heritage Logo"
+              className="h-13 w-13 rounded-full object-cover sm:h-14 sm:w-14"
+            />
+          </div>
           <div>
             <div className="font-serif text-xl font-bold leading-none text-[#1C3F2D] sm:text-2xl">
               La Baker Heritage
             </div>
-            <div className="mt-0.5 text-[11px] font-medium tracking-wide text-[#17281F]/70">
+            <div className="mt-0.5 text-[11px] font-semibold tracking-wide text-[#C85A2B]">
               Boisar, Palghar • Tiffins &amp; Catering
             </div>
           </div>

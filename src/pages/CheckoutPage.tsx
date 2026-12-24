@@ -602,12 +602,12 @@ export const CheckoutPage: React.FC = () => {
                         Pay Online via Razorpay (UPI / Cards / NetBanking)
                       </div>
                       <div className="text-xs text-[#17281F]/65">
-                        Instant confirmation for tomorrow&apos;s batch • No extra delivery fee
+                        Instant confirmation for tomorrow&apos;s batch
                       </div>
                     </div>
                   </div>
                   <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
-                    ₹0 Fee
+                    Online UPI / Card
                   </span>
                 </button>
 
@@ -628,12 +628,12 @@ export const CheckoutPage: React.FC = () => {
                           Cash on Delivery (COD)
                         </div>
                         <div className="text-xs text-[#17281F]/65">
-                          Pay cash when your pre-ordered food arrives tomorrow (+₹45 extra delivery charge applies)
+                          Pay cash when your pre-ordered food arrives tomorrow
                         </div>
                       </div>
                     </div>
                     <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900">
-                      +₹{BUSINESS_CONFIG.codExtraDeliveryChargeInr} COD Fee
+                      Pay on Delivery
                     </span>
                   </button>
                 ) : (
@@ -702,11 +702,9 @@ export const CheckoutPage: React.FC = () => {
 
                 <div className="flex justify-between text-[#17281F]/75">
                   <span>
-                    {paymentMethod === "cod"
-                      ? "Cash on Delivery Extra Delivery Charge"
-                      : fulfillmentType === "home_delivery"
-                        ? "Online Payment Delivery Charge"
-                        : "Takeaway Pickup Fee"}
+                    {fulfillmentType === "home_delivery"
+                      ? "Pre-Order Home Delivery Charge"
+                      : "Takeaway Pickup Fee"}
                   </span>
                   <span
                     className={
@@ -715,7 +713,9 @@ export const CheckoutPage: React.FC = () => {
                         : "font-semibold text-emerald-700"
                     }
                   >
-                    {deliveryChargeInr > 0 ? `+₹${deliveryChargeInr}` : "FREE (₹0)"}
+                    {deliveryChargeInr > 0
+                      ? `+₹${deliveryChargeInr.toFixed(2)}`
+                      : "FREE (₹0.00)"}
                   </span>
                 </div>
 
