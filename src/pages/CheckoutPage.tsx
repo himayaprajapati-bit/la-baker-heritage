@@ -135,6 +135,7 @@ export const CheckoutPage: React.FC = () => {
     recordPlacedOrder(data.order);
     setPlacedOrder(data.order);
     clearCart();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handlePlaceOrder = async (e: React.FormEvent) => {

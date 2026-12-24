@@ -6,7 +6,7 @@ import { BUSINESS_CONFIG, buildWhatsAppUrl } from "../config/business";
 export const Footer: React.FC = () => {
   return (
     <footer className="mt-20 bg-[#132B1F] text-[#FAF6EE]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 sm:pb-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
