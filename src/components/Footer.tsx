@@ -5,25 +5,29 @@ import { BUSINESS_CONFIG, buildWhatsAppUrl } from "../config/business";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="mt-20 bg-[#132B1F] text-[#FAF6EE]">
+    <footer className="mt-20 border-t-4 border-[#C69C4D] bg-gradient-to-b from-[#163324] to-[#0F241A] text-[#FAF6EE]">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 sm:pb-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3">
-              <img
-                src="/logo.png"
-                alt="La Baker Heritage"
-                className="h-14 w-14 rounded-full ring-2 ring-[#C69C4D]/60"
-              />
+            <div className="inline-flex items-center gap-3.5 rounded-2xl bg-[#FAF6EE] p-3 pr-4 text-[#17281F] shadow-xl ring-2 ring-[#C69C4D]">
+              <div className="h-18 w-18 shrink-0 rounded-full bg-white p-0.5 shadow-sm ring-2 ring-[#1C3F2D]">
+                <img
+                  src="/logo.png"
+                  alt="La Baker Heritage"
+                  className="h-full w-full rounded-full object-cover"
+                />
+              </div>
               <div>
-                <h3 className="font-serif text-2xl font-bold text-[#FAF6EE]">
+                <h3 className="font-serif text-xl font-bold leading-tight text-[#1C3F2D]">
                   La Baker Heritage
                 </h3>
-                <p className="text-xs text-[#C69C4D]">Boisar, District Palghar</p>
+                <p className="mt-0.5 text-xs font-semibold text-[#C85A2B]">
+                  Boisar, District Palghar
+                </p>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#FAF6EE]/75">
+            <p className="mt-4 text-sm leading-relaxed text-[#FAF6EE]/85">
               Fresh daily tiffins for college students, school children &amp; office teams, dietician-crafted microgreen sprout salads for hospitals &amp; gyms, snacks, cold drinks, and bespoke Kitty Party catering.
             </p>
           </div>
