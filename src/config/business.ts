@@ -6,12 +6,11 @@ export const BUSINESS_CONFIG = {
   state: "Maharashtra",
   pincode: "401501",
   fullAddress:
-    "Shop No. 4, Heritage Arcade, Near Tarapur Road, Boisar (West), Taluka & District Palghar, Maharashtra 401501",
+    "La Baker Heritage, Boisar, District Palghar, Maharashtra 401501",
   takeawayTiming: "7:30 AM – 10:00 PM (Daily)",
   preOrderCutoffNote: "Pre-order today for guaranteed fresh preparation & delivery tomorrow.",
-  // Replace with the owner's live WhatsApp number (with 91 country code, digits only)
-  whatsappDigits: "919820000000",
-  whatsappDisplay: "+91 98200 00000",
+  whatsappDigits: "918599985899",
+  whatsappDisplay: "+91 85999 85899",
   ownerEmail: "orders@labakerheritage.in",
   codExtraDeliveryChargeInr: 45,
   boisarAreas: [
