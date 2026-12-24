@@ -1,25 +1,23 @@
 import React, { useMemo, useState } from "react";
 import {
-  MapPin,
-  Clock,
   Truck,
   Store,
-  CalendarCheck,
   Sparkles,
   GraduationCap,
   Briefcase,
   HeartPulse,
   Baby,
   PartyPopper,
-  MessageCircle,
   Search,
-  ArrowDown,
   ShieldCheck,
+  Clock,
 } from "lucide-react";
 import { MENU_ITEMS } from "../data/menuData";
 import { MenuCard } from "../components/MenuCard";
 import { KittyPartyPlanner } from "../components/KittyPartyPlanner";
-import { BUSINESS_CONFIG, buildWhatsAppUrl, formatReadableDate, getTomorrowDateString } from "../config/business";
+import { HeroCarousel } from "../components/HeroCarousel";
+import { CuisineShowcase } from "../components/CuisineShowcase";
+import { BUSINESS_CONFIG } from "../config/business";
 import type { DietaryType, MenuCategory } from "../types";
 
 type CategoryFilter = "all" | MenuCategory;
@@ -29,7 +27,6 @@ export const HomePage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [dietFilter, setDietFilter] = useState<DietFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const tomorrowFormatted = formatReadableDate(getTomorrowDateString());
 
   const categoryTabs: { id: CategoryFilter; label: string }[] = [
     { id: "all", label: "All Menu Items" },
@@ -73,122 +70,19 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-parchment-glow">
       {/* ======================================================= */}
-      {/* HERO SECTION */}
+      {/* ANIMATED SLIDING HERO BANNERS */}
       {/* ======================================================= */}
-      <section className="bg-heritage-pattern relative overflow-hidden text-[#FAF6EE]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C69C4D]/40 bg-[#FAF6EE]/10 px-3.5 py-1.5 text-xs font-semibold text-[#C69C4D]">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Boisar, District Palghar • Home Delivery &amp; Takeaway</span>
-            </div>
+      <HeroCarousel onSelectCategory={setActiveCategory} />
 
-            <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl">
-              Fresh Heritage Tiffins,{" "}
-              <span className="italic text-[#C69C4D]">Microgreen Salads</span> &amp;
-              Feasts — Pre-Ordered for Tomorrow.
-            </h1>
-
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#FAF6EE]/80 sm:text-lg">
-              Trusted across Boisar for ₹70–₹200 homestyle Veg &amp; Non-Veg thalis, weekly &amp; monthly plans for students, schools &amp; offices, 6 dietician-grade microgreen sprout salads for hospitals &amp; gyms, 6 samosa varieties, pav bhaji, white &amp; green pastas, cold drinks, and custom Kitty Party menus.
-            </p>
-
-            {/* Tomorrow pre-order highlight pill */}
-            <div className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-[#C69C4D]/45 bg-[#132B1F]/80 px-4 py-3 text-sm">
-              <CalendarCheck className="h-5 w-5 shrink-0 text-[#C69C4D]" />
-              <div>
-                <div className="font-semibold text-[#FAF6EE]">
-                  Now Accepting Pre-Orders for Tomorrow ({tomorrowFormatted})
-                </div>
-                <div className="text-xs text-[#FAF6EE]/70">
-                  Pay online via Razorpay (₹0 extra) or Cash on Delivery (+₹45 delivery fee)
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="inline-flex items-center gap-2 rounded-xl bg-[#C69C4D] px-6 py-3.5 text-sm font-bold text-[#132B1F] shadow-lg transition hover:bg-[#d6ad5e] cursor-pointer"
-              >
-                Explore Menu &amp; Pre-Order
-                <ArrowDown className="h-4 w-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  document
-                    .getElementById("kitty-party")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="inline-flex items-center gap-2 rounded-xl border border-[#FAF6EE]/30 bg-[#FAF6EE]/10 px-5 py-3.5 text-sm font-semibold text-[#FAF6EE] transition hover:bg-[#FAF6EE]/20 cursor-pointer"
-              >
-                <PartyPopper className="h-4 w-4 text-[#C69C4D]" />
-                Plan Kitty Party Menu
-              </button>
-
-              <a
-                href={buildWhatsAppUrl(
-                  `Hello ${BUSINESS_CONFIG.brandName} (Boisar)! I would like to book a tiffin / food order for tomorrow.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#199647]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Order on WhatsApp
-              </a>
-            </div>
-          </div>
-
-          {/* Right Brand Seal & Quick Price Summary Card */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-[#C69C4D]/35 bg-[#132B1F]/70 p-6 backdrop-blur-sm shadow-2xl">
-              <div className="flex flex-col items-center text-center">
-                <img
-                  src="/logo.png"
-                  alt="La Baker Heritage Seal"
-                  className="h-36 w-36 rounded-full shadow-2xl ring-4 ring-[#C69C4D]/60 sm:h-44 sm:w-44"
-                />
-                <h2 className="mt-4 font-serif text-2xl font-bold text-[#FAF6EE]">
-                  Boisar&apos;s Daily Kitchen
-                </h2>
-                <p className="mt-1 text-xs text-[#C69C4D]">
-                  Home Delivery Across Boisar • Self Takeaway Welcome
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-3 text-left text-xs">
-                <div className="rounded-2xl bg-[#FAF6EE]/10 p-3 border border-[#FAF6EE]/10">
-                  <div className="font-bold text-[#C69C4D]">₹70 – ₹200</div>
-                  <div className="mt-0.5 text-[#FAF6EE]/85">Daily Veg &amp; Non-Veg Thalis</div>
-                </div>
-                <div className="rounded-2xl bg-[#FAF6EE]/10 p-3 border border-[#FAF6EE]/10">
-                  <div className="font-bold text-[#C69C4D]">6 Varieties</div>
-                  <div className="mt-0.5 text-[#FAF6EE]/85">Marinated Microgreen Salads</div>
-                </div>
-                <div className="rounded-2xl bg-[#FAF6EE]/10 p-3 border border-[#FAF6EE]/10">
-                  <div className="font-bold text-[#C69C4D]">6 Samosas + Pastas</div>
-                  <div className="mt-0.5 text-[#FAF6EE]/85">Pav Bhaji, White &amp; Green Pasta</div>
-                </div>
-                <div className="rounded-2xl bg-[#FAF6EE]/10 p-3 border border-[#FAF6EE]/10">
-                  <div className="font-bold text-[#C69C4D]">200ml – 1000ml</div>
-                  <div className="mt-0.5 text-[#FAF6EE]/85">Flavored Cold Drinks</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ======================================================= */}
+      {/* VISUAL CUISINE SHOWCASE GALLERY */}
+      {/* ======================================================= */}
+      <CuisineShowcase onSelectCategory={(cat) => setActiveCategory(cat)} />
 
       {/* ======================================================= */}
       {/* WHO WE SERVE STRIP */}
       {/* ======================================================= */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             {
@@ -360,7 +254,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {mealPlans.map((plan) => (
               <MenuCard key={plan.id} item={plan} />
             ))}

@@ -121,18 +121,37 @@ export const KittyPartyPlanner: React.FC = () => {
   return (
     <section
       id="kitty-party"
-      className="scroll-mt-24 rounded-3xl border border-[#1C3F2D]/15 bg-white p-6 shadow-sm md:p-10"
+      className="scroll-mt-24 overflow-hidden rounded-3xl border border-[#1C3F2D]/15 bg-white shadow-md"
     >
+      {/* Luxury Kitty Party Feast Visual Banner */}
+      <div className="relative h-56 w-full overflow-hidden sm:h-68">
+        <img
+          src="/images/kitty-party-feast.jpg"
+          alt="La Baker Heritage Kitty Party & Celebration Spread"
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F241A]/90 via-[#0F241A]/35 to-transparent" />
+        <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#FAF6EE]">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF6EE]/95 px-3 py-1 text-xs font-bold text-[#1C3F2D] border border-[#C69C4D]/50">
+              <PartyPopper className="h-3.5 w-3.5 text-[#C85A2B]" />
+              Self-Create Kitty Party &amp; Special Event Planner
+            </span>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-[#FAF6EE] md:text-4xl">
+              Build Your Own Kitty Party Menu
+            </h2>
+          </div>
+          <span className="rounded-xl border border-[#C69C4D]/50 bg-[#0F241A]/75 px-3.5 py-2 text-xs font-semibold text-[#C69C4D] backdrop-blur-sm">
+            Pure Veg • Non-Veg • Mixed Platters
+          </span>
+        </div>
+      </div>
+
+      <div className="p-6 md:p-10">
       <div className="flex flex-col gap-4 border-b border-[#1C3F2D]/10 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF6EE] px-3 py-1 text-xs font-semibold text-[#1C3F2D] border border-[#C69C4D]/40">
-            <PartyPopper className="h-3.5 w-3.5 text-[#C85A2B]" />
-            Self-Create Kitty Party &amp; Special Event Planner
-          </span>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-[#17281F] md:text-4xl">
-            Build Your Own Kitty Party Menu
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-[#17281F]/75">
+          <p className="max-w-2xl text-sm text-[#17281F]/75">
             Choose Vegetarian or Non-Vegetarian dishes, set your guest count in Boisar, pick cold drink ml sizes, and send your custom order straight to our kitchen.
           </p>
         </div>
@@ -385,6 +404,7 @@ export const KittyPartyPlanner: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

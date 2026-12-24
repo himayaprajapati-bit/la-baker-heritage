@@ -11,6 +11,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Budget & Student Tiffins",
     dietaryType: "veg",
     priceInr: 70,
+    image: "/images/thali-veg.jpg",
     audienceTags: ["College Students", "Hostel & PG"],
     badge: "₹70 Value",
     description:
@@ -30,6 +31,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "School Children Specials",
     dietaryType: "veg",
     priceInr: 90,
+    image: "/images/meal-plan-tiffin.jpg",
     audienceTags: ["School Children", "Mild Spice"],
     badge: "Kid Friendly",
     description:
@@ -49,6 +51,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Office & Family Tiffins",
     dietaryType: "veg",
     priceInr: 120,
+    image: "/images/thali-veg.jpg",
     audienceTags: ["Office Workers", "Tarapur MIDC", "Daily Tiffin"],
     badge: "Bestseller",
     description:
@@ -68,6 +71,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Non-Veg Tiffin Thalis",
     dietaryType: "non_veg",
     priceInr: 150,
+    image: "/images/thali-nonveg.jpg",
     audienceTags: ["Office Workers", "College Students", "Non-Veg Lovers"],
     badge: "High Protein",
     description:
@@ -87,6 +91,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Deluxe Heritage Thalis",
     dietaryType: "veg",
     priceInr: 180,
+    image: "/images/hero-thali.jpg",
     audienceTags: ["Office Guests", "Family Dinner", "Senior Citizens"],
     badge: "Chef's Pick",
     description:
@@ -106,6 +111,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Deluxe Heritage Thalis",
     dietaryType: "non_veg",
     priceInr: 200,
+    image: "/images/thali-nonveg.jpg",
     audienceTags: ["Weekend Special", "Non-Veg Feast", "Executive"],
     badge: "Signature ₹200",
     description:
@@ -129,6 +135,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Weekly Meal Plans",
     dietaryType: "veg",
     priceInr: 400,
+    image: "/images/meal-plan-tiffin.jpg",
     planDuration: "weekly",
     planDays: 6,
     audienceTags: ["College Students", "6 Meals / Week"],
@@ -149,6 +156,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Monthly Meal Plans",
     dietaryType: "veg",
     priceInr: 1690,
+    image: "/images/thali-veg.jpg",
     planDuration: "monthly",
     planDays: 26,
     audienceTags: ["College Students", "26 Meals / Month"],
@@ -169,6 +177,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Monthly Meal Plans",
     dietaryType: "veg",
     priceInr: 1950,
+    image: "/images/meal-plan-tiffin.jpg",
     planDuration: "monthly",
     planDays: 24,
     audienceTags: ["School Children", "Morning Dispatch"],
@@ -189,6 +198,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Weekly Meal Plans",
     dietaryType: "veg",
     priceInr: 690,
+    image: "/images/hero-thali.jpg",
     planDuration: "weekly",
     planDays: 6,
     audienceTags: ["Office Workers", "Tarapur MIDC"],
@@ -208,6 +218,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Monthly Meal Plans",
     dietaryType: "veg",
     priceInr: 2890,
+    image: "/images/meal-plan-tiffin.jpg",
     planDuration: "monthly",
     planDays: 26,
     audienceTags: ["Office Workers", "26 Meals / Month"],
@@ -227,6 +238,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Monthly Meal Plans",
     dietaryType: "non_veg",
     priceInr: 3590,
+    image: "/images/thali-nonveg.jpg",
     planDuration: "monthly",
     planDays: 26,
     audienceTags: ["Office Workers", "Non-Veg", "High Protein"],
@@ -246,6 +258,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Monthly Meal Plans",
     dietaryType: "veg",
     priceInr: 2490,
+    image: "/images/hero-salads.jpg",
     planDuration: "monthly",
     planDays: 26,
     audienceTags: ["Gym Members", "Hospitals", "Health Dieticians"],
@@ -261,7 +274,6 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // ==========================================================
   // 3. MICROGREEN SPROUT SALADS (6 Varieties with Marinades)
-  //    For Hospitals, Gyms & Health Dieticians
   // ==========================================================
   {
     id: "salad-lemon-herb",
@@ -270,6 +282,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Hospital & Dietician Salads",
     dietaryType: "vegan",
     priceInr: 110,
+    image: "/images/salad-veg-sprout.jpg",
     audienceTags: ["Hospitals", "Health Dieticians", "Gym"],
     badge: "Variety 1 of 6",
     calories: "240 kcal",
@@ -291,6 +304,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Gym & High-Protein Salads",
     dietaryType: "vegan",
     priceInr: 130,
+    image: "/images/hero-salads.jpg",
     audienceTags: ["Gyms", "Athletes", "Health Dieticians"],
     badge: "Variety 2 of 6",
     calories: "310 kcal",
@@ -312,6 +326,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Gym & High-Protein Salads",
     dietaryType: "veg",
     priceInr: 145,
+    image: "/images/hero-salads.jpg",
     audienceTags: ["Gyms", "Health Dieticians", "Office Fitness"],
     badge: "Variety 3 of 6",
     calories: "340 kcal",
@@ -333,6 +348,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Hospital & Recovery Care",
     dietaryType: "vegan",
     priceInr: 105,
+    image: "/images/salad-veg-sprout.jpg",
     audienceTags: ["Hospitals", "Patient Recovery", "Dieticians"],
     badge: "Variety 4 of 6",
     calories: "195 kcal",
@@ -354,6 +370,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Non-Veg Gym Recovery",
     dietaryType: "non_veg",
     priceInr: 175,
+    image: "/images/salad-chicken-sprout.jpg",
     audienceTags: ["Gyms", "Bodybuilders", "High Protein Non-Veg"],
     badge: "Variety 5 of 6",
     calories: "390 kcal",
@@ -375,6 +392,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Dietician Gourmet Salads",
     dietaryType: "veg",
     priceInr: 155,
+    image: "/images/salad-veg-sprout.jpg",
     audienceTags: ["Health Dieticians", "Gyms", "Executive Wellness"],
     badge: "Variety 6 of 6",
     calories: "290 kcal",
@@ -400,6 +418,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "veg",
     priceInr: 40,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["Tea-Time", "Students", "Office Snacks"],
     badge: "Variety 1 of 6",
     description:
@@ -413,6 +432,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "veg",
     priceInr: 60,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["School Kids", "College Favorite", "Kitty Party"],
     badge: "Variety 2 of 6",
     description:
@@ -426,6 +446,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "non_veg",
     priceInr: 80,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["Non-Veg Snacks", "Evening Cravings"],
     badge: "Variety 3 of 6",
     description:
@@ -439,6 +460,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "veg",
     priceInr: 70,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["Youth Favorite", "Kitty Party"],
     badge: "Variety 4 of 6",
     description:
@@ -452,6 +474,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "veg",
     priceInr: 55,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["College Students", "Indo-Chinese"],
     badge: "Variety 5 of 6",
     description:
@@ -465,6 +488,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "6 Artisan Samosa Varieties",
     dietaryType: "veg",
     priceInr: 75,
+    image: "/images/samosa-platter.jpg",
     audienceTags: ["Festive Sweet", "Kitty Party"],
     badge: "Variety 6 of 6",
     description:
@@ -480,6 +504,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Butter Pav Bhaji",
     dietaryType: "veg",
     priceInr: 100,
+    image: "/images/pav-bhaji.jpg",
     audienceTags: ["Evening Favorite", "Family", "Students"],
     badge: "Classic",
     description:
@@ -493,6 +518,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Butter Pav Bhaji",
     dietaryType: "veg",
     priceInr: 130,
+    image: "/images/pav-bhaji.jpg",
     audienceTags: ["Kids & Youth", "Cheese Lovers"],
     badge: "Extra Cheese",
     description:
@@ -506,6 +532,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Butter Pav Bhaji",
     dietaryType: "jain",
     priceInr: 110,
+    image: "/images/pav-bhaji.jpg",
     audienceTags: ["Jain Friendly", "Pure Veg"],
     badge: "Jain Special",
     description:
@@ -521,6 +548,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "White & Green Pastas",
     dietaryType: "veg",
     priceInr: 140,
+    image: "/images/pasta-white.jpg",
     audienceTags: ["Students", "Kitty Party", "Dinner Snack"],
     badge: "White Sauce",
     description:
@@ -534,6 +562,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "White & Green Pastas",
     dietaryType: "non_veg",
     priceInr: 180,
+    image: "/images/pasta-white.jpg",
     audienceTags: ["Non-Veg", "High Protein", "Evening Meal"],
     badge: "White Sauce Non-Veg",
     description:
@@ -547,6 +576,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "White & Green Pastas",
     dietaryType: "veg",
     priceInr: 150,
+    image: "/images/pasta-green.jpg",
     audienceTags: ["Health Conscious", "Kitty Party"],
     badge: "Green Sauce",
     description:
@@ -560,6 +590,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "White & Green Pastas",
     dietaryType: "non_veg",
     priceInr: 190,
+    image: "/images/pasta-green.jpg",
     audienceTags: ["Gym & Wellness", "Non-Veg"],
     badge: "Green Sauce Non-Veg",
     description:
@@ -577,6 +608,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "vegan",
     priceInr: 25,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["All Meals", "Summer Cooler"],
     badge: "5 Sizes",
     description:
@@ -597,6 +629,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "vegan",
     priceInr: 35,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["Snacks Pairing", "Kitty Party"],
     badge: "5 Sizes",
     description:
@@ -617,6 +650,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "vegan",
     priceInr: 35,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["School Kids", "Family Favorite"],
     badge: "5 Sizes",
     description:
@@ -637,6 +671,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "vegan",
     priceInr: 30,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["Coastal Special", "Digestive Cooler"],
     badge: "5 Sizes",
     description:
@@ -657,6 +692,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "vegan",
     priceInr: 25,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["Snacks Pairing", "Party Pack"],
     badge: "5 Sizes",
     description:
@@ -677,6 +713,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Chilled Beverages (200ml – 1L)",
     dietaryType: "veg",
     priceInr: 40,
+    image: "/images/cold-drinks.jpg",
     audienceTags: ["Thali Pairing", "Kids & Family"],
     badge: "5 Sizes",
     description:
@@ -704,27 +741,22 @@ export interface KittyDishOption {
 }
 
 export const KITTY_PARTY_DISHES: KittyDishOption[] = [
-  // Starters
   { id: "kp-samosa-cheese", name: "Corn & Cheese Samosa Platter", course: "Starters & Samosas", dietaryType: "veg", perPlateInr: 45 },
   { id: "kp-samosa-paneer", name: "Peri-Peri Paneer Tikka Samosa", course: "Starters & Samosas", dietaryType: "veg", perPlateInr: 50 },
   { id: "kp-hara-bhara", name: "Hara Bhara Kebab with Mint Dip", course: "Starters & Samosas", dietaryType: "veg", perPlateInr: 55 },
   { id: "kp-samosa-keema", name: "Mughlai Chicken Keema Samosa", course: "Starters & Samosas", dietaryType: "non_veg", perPlateInr: 65 },
   { id: "kp-chicken-tikka", name: "Charcoal Chicken Malai Tikka", course: "Starters & Samosas", dietaryType: "non_veg", perPlateInr: 95 },
-  // Pastas & Pav Bhaji
   { id: "kp-pavbhaji", name: "Live-Style Amul Butter Pav Bhaji", course: "Pastas & Pav Bhaji", dietaryType: "veg", perPlateInr: 85 },
   { id: "kp-white-pasta-veg", name: "Creamy White Alfredo Pasta (Veg)", course: "Pastas & Pav Bhaji", dietaryType: "veg", perPlateInr: 90 },
   { id: "kp-green-pasta-veg", name: "Basil Spinach Pesto Pasta (Veg)", course: "Pastas & Pav Bhaji", dietaryType: "veg", perPlateInr: 95 },
   { id: "kp-white-pasta-chk", name: "Creamy Alfredo Chicken Pasta", course: "Pastas & Pav Bhaji", dietaryType: "non_veg", perPlateInr: 120 },
-  // Salads
   { id: "kp-salad-lemon", name: "Lemon-Herb Microgreen Sprout Bowl", course: "Microgreen Salads", dietaryType: "veg", perPlateInr: 60 },
   { id: "kp-salad-feta", name: "Mediterranean Balsamic Feta Salad", course: "Microgreen Salads", dietaryType: "veg", perPlateInr: 75 },
   { id: "kp-salad-chk", name: "Honey-Mustard Chicken Sprout Salad", course: "Microgreen Salads", dietaryType: "non_veg", perPlateInr: 95 },
-  // Main Course
   { id: "kp-paneer-pulao", name: "Shahi Paneer + Dal Makhani + Pulao + Butter Roti", course: "Main Course", dietaryType: "veg", perPlateInr: 140 },
   { id: "kp-veg-biryani", name: "Subz Dum Biryani + Boondi Raita", course: "Main Course", dietaryType: "veg", perPlateInr: 120 },
   { id: "kp-chicken-biryani", name: "Heritage Chicken Dum Biryani + Raita", course: "Main Course", dietaryType: "non_veg", perPlateInr: 165 },
   { id: "kp-chicken-feast", name: "Chicken Sukha + Masala Gravy + Butter Roti + Rice", course: "Main Course", dietaryType: "non_veg", perPlateInr: 175 },
-  // Desserts
   { id: "kp-gulab-jamun", name: "Warm Saffron Gulab Jamun (2 pcs)", course: "Desserts", dietaryType: "veg", perPlateInr: 40 },
   { id: "kp-mawa-samosa", name: "Dry-Fruit Khoya Mawa Sweet Samosa", course: "Desserts", dietaryType: "veg", perPlateInr: 50 },
 ];

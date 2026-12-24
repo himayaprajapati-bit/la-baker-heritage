@@ -30,6 +30,7 @@ export interface MenuItem {
   subCategory?: string;
   dietaryType: DietaryType;
   priceInr: number;
+  image: string;
   audienceTags: string[];
   description: string;
   includes: string[];
